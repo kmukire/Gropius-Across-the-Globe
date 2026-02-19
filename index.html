@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Gropius Across the Globe: an interactive timeline of Walter Gropius in Germany and Massachusetts."
+    />
+    <meta property="og:title" content="Gropius Across the Globe" />
+    <meta
+      property="og:description"
+      content="Explore key moments in Gropius's journey through interactive Germany and Massachusetts timelines."
+    />
+    <meta property="og:type" content="website" />
+    <title>Gropius Globe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="gallery" aria-label="Three vertical images">
+      <h1 class="title" id="titleTrigger" role="button" tabindex="0">
+        Gropius Across the Globe
+      </h1>
+      <figure class="panel">
+        <img src="assets/unnamed.jpg" alt="Gallery image 1" />
+      </figure>
+      <figure class="panel">
+        <img src="assets/IMG_5945.JPG" alt="Gallery image 2" />
+      </figure>
+      <figure class="panel">
+        <img
+          src="assets/fh8aztsq8u9ivu0bo9w4gobpjtat-6e7fdef1d6fb4f9f020171991e181078 (1).jpg"
+          alt="Gallery image 3"
+        />
+      </figure>
+    </main>
+
+    <section class="globe-view" aria-label="Globe image">
+      <button class="home-button" id="homeButton" type="button">Home</button>
+      <div
+        class="map-pin massachusetts"
+        data-location="massachusetts"
+        aria-label="Massachusetts"
+      >
+        <span>Massachusetts</span>
+      </div>
+      <div class="map-pin germany" data-location="germany" aria-label="Germany">
+        <span>Germany</span>
+      </div>
+    </section>
+
+    <section class="location-screen massachusetts-screen" aria-label="Massachusetts view">
+      <div class="location-content">
+        <button class="location-back" type="button">Back to Globe</button>
+        <div class="germany-header">
+          <h2>Massachusetts</h2>
+          <button
+            class="timeline-toggle"
+            id="massachusettsColorToggle"
+            type="button"
+            role="switch"
+            aria-checked="false"
+            aria-label="Toggle color timeline"
+          ></button>
+        </div>
+        <div class="germany-timeline" aria-label="Massachusetts timeline">
+          <article class="timeline-item">
+            <div class="timeline-year">1937</div>
+            <div class="timeline-card">
+              <div class="timeline-image-slot">
+                <img
+                  src="assets/1937 bw.jpg"
+                  data-bw-src="assets/1937 bw.jpg"
+                  data-color-src="assets/1937 color.jpeg"
+                  alt="1937 timeline image"
+                />
+              </div>
+              <p>
+                Gropius arrives at Harvard as Chair of Architecture, bringing
+                Bauhaus ideas into American architectural education.
+              </p>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-year">1938</div>
+            <div class="timeline-card">
+              <div class="timeline-image-slot">
+                <img
+                  src="assets/1938 bw.jpg"
+                  data-bw-src="assets/1938 bw.jpg"
+                  data-color-src="assets/1938 color.jpeg"
+                  alt="1938 timeline image"
+                />
+              </div>
+              <p>
+                Gropius builds his home in Lincoln, blending Bauhaus principles
+                with New England materials and traditions.
+              </p>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-year">1945</div>
+            <div class="timeline-card">
+              <div class="timeline-image-slot">
+                <img
+                  src="assets/1945 bw.jpg"
+                  data-bw-src="assets/1945 bw.jpg"
+                  data-color-src="assets/1945 color.jpg"
+                  alt="1945 timeline image"
+                />
+              </div>
+              <p>
+                Gropius co-founds The Architects Collaborative, promoting a
+                team-based approach to modern architecture.
+              </p>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-year">1949</div>
+            <div class="timeline-card">
+              <div class="timeline-image-slot">
+                <img
+                  src="assets/1949 bw.jpg"
+                  data-bw-src="assets/1949 bw.jpg"
+                  data-color-src="assets/1949 color.jpg"
+                  alt="1949 timeline image"
+                />
+              </div>
+              <p>
+                The Harvard Graduate Center opens, marking one of the first
+                major modernist buildings on the Harvard campus.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="location-screen germany-screen" aria-label="Germany view">
+      <div class="location-content">
+        <button class="location-back" type="button">Back to Globe</button>
+        <div class="germany-header">
+          <h2>Germany</h2>
+          <button
+            class="timeline-toggle"
+            id="germanyColorToggle"
+            type="button"
+            role="switch"
+            aria-checked="false"
+            aria-label="Toggle color timeline"
+          ></button>
+        </div>
+        <div class="germany-timeline" aria-label="Germany timeline">
+          <article class="timeline-item">
+            <div class="timeline-year">1919</div>
+            <div class="timeline-card">
+              <div class="timeline-image-slot">
+                <img
+                  src="assets/1919.jpg"
+                  data-bw-src="assets/1919.jpg"
+                  data-color-src="assets/1919 color.jpg"
+                  alt="1919 timeline image"
+                />
+              </div>
+              <p>
+                Gropius founds the Bauhaus in Weimar, calling for the unity of
+                art, craft, and architecture in a new modern society.
+              </p>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-year">1925</div>
+            <div class="timeline-card">
+              <div class="timeline-image-slot">
+                <img
+                  src="assets/1925.jpg"
+                  data-bw-src="assets/1925.jpg"
+                  data-color-src="assets/1925 color.jpg"
+                  alt="1925 timeline image"
+                />
+              </div>
+              <p>
+                Political pressure forces the Bauhaus to move to Dessau, where
+                Gropius designs the school's iconic modernist campus.
+              </p>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-year">1928</div>
+            <div class="timeline-card">
+              <div class="timeline-image-slot">
+                <img src="assets/1928.jpeg" data-bw-src="assets/1928.jpeg" data-color-src="assets/1928 color.jpg" alt="1928 timeline image" />
+              </div>
+              <p>
+                Gropius steps down as director of the Bauhaus, allowing its
+                ideas to spread through new leadership and international
+                influence.
+              </p>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-year">1933</div>
+            <div class="timeline-card">
+              <div class="timeline-image-slot">
+                <img
+                  src="assets/1935.avif"
+                  data-bw-src="assets/1935.avif"
+                  data-color-src="assets/1933 color.jpg"
+                  alt="1933 timeline image"
+                />
+              </div>
+              <p>
+                Under Nazi pressure, the Bauhaus is forced to close, pushing
+                Gropius and modernist ideas beyond Germany.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <script src="script.js"></script>
+  </body>
+</html>
