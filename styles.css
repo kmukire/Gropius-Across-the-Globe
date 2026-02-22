@@ -89,6 +89,21 @@ body {
     transform 0.76s cubic-bezier(0.2, 0.88, 0.22, 1);
 }
 
+.globe-view::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("assets/new inverted.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+  will-change: opacity;
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 .globe-view::after {
   content: "";
   position: absolute;
@@ -96,6 +111,36 @@ body {
   background: radial-gradient(circle at center, rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.28));
   pointer-events: none;
   z-index: 1;
+}
+
+body.map-mode-influence .globe-view::before {
+  opacity: 1;
+}
+
+.connection-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.connection-path {
+  fill: none;
+  stroke: #d83535;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 8 9;
+  opacity: 0;
+  filter: drop-shadow(0 0 4px rgba(216, 53, 53, 0.36));
+}
+
+.connection-arrow {
+  fill: #d83535;
+  opacity: 0;
+  filter: drop-shadow(0 0 4px rgba(216, 53, 53, 0.38));
 }
 
 .home-button {
@@ -124,6 +169,71 @@ body {
 
 .home-button:hover {
   background: rgba(10, 10, 10, 0.52);
+}
+
+.map-mode-indicator {
+  position: absolute;
+  top: clamp(1rem, 3vh, 2rem);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  border: 1px solid rgba(255, 255, 255, 0.58);
+  border-radius: 999px;
+  background: rgba(10, 10, 10, 0.26);
+  color: #fff;
+  font-family: "Cinzel", "Times New Roman", serif;
+  font-size: 0.86rem;
+  letter-spacing: 0.03em;
+  padding: 0.4rem 0.8rem;
+  opacity: 0;
+  transform-origin: center;
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease;
+}
+
+.map-mode-tabs {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(1rem, 3vh, 2rem);
+  transform: translateX(-50%);
+  z-index: 2;
+  display: inline-flex;
+  gap: 0.35rem;
+  padding: 0.3rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.52);
+  background: rgba(10, 10, 10, 0.28);
+  opacity: 0;
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease;
+}
+
+.map-mode-tab {
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.9);
+  font-family: "Cinzel", "Times New Roman", serif;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  padding: 0.4rem 0.78rem;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.map-mode-tab:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.map-mode-tab.is-active {
+  color: #111;
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(255, 255, 255, 0.88);
 }
 
 .map-pin {
@@ -188,6 +298,21 @@ body {
   top: calc(35% + 0.5in);
 }
 
+.map-pin.tel-aviv {
+  left: calc(57.5% + 0.3625in);
+  top: calc(45.5% + 0.58in);
+}
+
+.map-pin.brazil {
+  left: calc(35% + 0.24in);
+  top: calc(63% + 1.2in);
+}
+
+.map-pin.chicago {
+  left: calc(24.8% + 0.18in);
+  top: calc(47.2% - 0.07in);
+}
+
 @keyframes pin-pulse {
   from {
     transform: scale(0.7);
@@ -222,8 +347,24 @@ body {
 }
 
 .show-globe .map-pin {
-  opacity: 1;
+  opacity: 0;
+  pointer-events: none;
   transform: translate(-50%, -50%) scale(1);
+}
+
+.show-globe.map-mode-origins .map-pin.origins-pin {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.show-globe.map-mode-influence .map-pin.influence-pin {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.show-globe .map-mode-indicator,
+.show-globe .map-mode-tabs {
+  opacity: 1;
 }
 
 .show-globe .massachusetts {
@@ -304,6 +445,140 @@ body {
   --map-land: #3a3a3a;
   --map-mid: #787878;
   background: var(--map-bg);
+}
+
+.tel-aviv-screen,
+.brazil-screen,
+.chicago-screen {
+  background: #f0ece2;
+}
+
+.tel-aviv-screen .location-content,
+.brazil-screen .location-content,
+.chicago-screen .location-content {
+  width: min(1160px, 100%);
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  color: #1f1f1f;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  padding: clamp(1rem, 3vw, 1.5rem);
+}
+
+.tel-aviv-screen .location-back,
+.brazil-screen .location-back,
+.chicago-screen .location-back {
+  border-color: rgba(40, 40, 40, 0.28);
+  background: transparent;
+  color: #1f1f1f;
+  font-family: "Avenir Next", "Segoe UI", Arial, sans-serif;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transform: translateY(-0.42rem);
+  margin-bottom: 0.2rem;
+}
+
+.tel-aviv-screen .location-back:hover,
+.brazil-screen .location-back:hover,
+.chicago-screen .location-back:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.chicago-screen .tel-aviv-copy {
+  align-self: center;
+}
+
+.tel-aviv-layout {
+  margin-top: 0.35rem;
+  display: grid;
+  grid-template-columns: minmax(300px, 1fr) minmax(300px, 1fr);
+  gap: clamp(1.25rem, 3.2vw, 2.4rem);
+  align-items: start;
+}
+
+.tel-aviv-rail {
+  width: 100%;
+  justify-self: start;
+  height: clamp(340px, 56vh, 520px);
+  border: none;
+  background: transparent;
+  padding: 0;
+  overflow: hidden;
+}
+
+.tel-aviv-rail-track {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  animation: tel-aviv-scroll 32s linear infinite;
+}
+
+.tel-aviv-frame {
+  margin: 0;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border: none;
+  background: #ddd;
+  overflow: hidden;
+}
+
+.tel-aviv-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tel-aviv-copy {
+  width: 94%;
+  max-height: 86%;
+  justify-self: start;
+  align-self: start;
+  display: grid;
+  align-content: start;
+  row-gap: 0.82rem;
+}
+
+.tel-aviv-copy h2 {
+  margin: 0;
+  font-size: clamp(1.82rem, 4.6vw, 2.75rem);
+  line-height: 0.98;
+  font-family: "Baskerville", "Palatino Linotype", "Book Antiqua", serif;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #202020;
+}
+
+.tel-aviv-copy h3 {
+  margin: 0.06rem 0 0.42rem;
+  font-size: clamp(1rem, 2vw, 1.22rem);
+  font-family: "Avenir Next", "Segoe UI", Arial, sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: #3f3f3f;
+}
+
+.tel-aviv-copy h4 {
+  margin: 0 0 0.42rem;
+  font-size: 0.74rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #606060;
+}
+
+.tel-aviv-copy p {
+  margin: 0;
+  max-width: 64ch;
+  font-size: clamp(0.84rem, 0.98vw, 0.93rem);
+  line-height: 1.79;
+  font-family: "Avenir Next", "Segoe UI", Arial, sans-serif;
+  color: rgba(28, 28, 28, 0.92);
+}
+
+.tel-aviv-block {
+  display: grid;
+  gap: 0.42rem;
 }
 
 .germany-header {
@@ -603,6 +878,32 @@ body {
   .timeline-card {
     width: min(280px, 100%);
   }
+
+  .tel-aviv-layout {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .tel-aviv-rail {
+    height: min(55vh, 440px);
+  }
+
+  .tel-aviv-copy {
+    height: auto;
+    gap: 1rem;
+    width: 100%;
+    max-height: none;
+    align-self: stretch;
+  }
+}
+
+@keyframes tel-aviv-scroll {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(calc(-50% - 0.3rem));
+  }
 }
 
 .location-transition .globe-view {
@@ -625,7 +926,10 @@ body {
 }
 
 .show-location.location-massachusetts .massachusetts-screen,
-.show-location.location-germany .germany-screen {
+.show-location.location-germany .germany-screen,
+.show-location.location-tel-aviv .tel-aviv-screen,
+.show-location.location-brazil .brazil-screen,
+.show-location.location-chicago .chicago-screen {
   opacity: 1;
   pointer-events: auto;
   transform: scale(1);

@@ -43,15 +43,45 @@
 
     <section class="globe-view" aria-label="Globe image">
       <button class="home-button" id="homeButton" type="button">Home</button>
+      <div class="map-mode-indicator" id="mapModeIndicator" aria-live="polite">Mode: Origins</div>
       <div
-        class="map-pin massachusetts"
+        class="map-pin origins-pin massachusetts"
         data-location="massachusetts"
         aria-label="Massachusetts"
       >
         <span>Massachusetts</span>
       </div>
-      <div class="map-pin germany" data-location="germany" aria-label="Germany">
+      <div class="map-pin origins-pin germany" data-location="germany" aria-label="Germany">
         <span>Germany</span>
+      </div>
+      <div class="map-pin influence-pin tel-aviv" data-location="tel-aviv" aria-label="Tel Aviv">
+        <span>Tel Aviv</span>
+      </div>
+      <div class="map-pin influence-pin brazil" data-location="brazil" aria-label="Brazil">
+        <span>Brazil</span>
+      </div>
+      <div class="map-pin influence-pin chicago" data-location="chicago" aria-label="Chicago">
+        <span>Chicago</span>
+      </div>
+      <div class="map-mode-tabs" role="tablist" aria-label="Map mode">
+        <button
+          class="map-mode-tab is-active"
+          id="originsModeTab"
+          type="button"
+          role="tab"
+          aria-selected="true"
+        >
+          Origins
+        </button>
+        <button
+          class="map-mode-tab"
+          id="influenceModeTab"
+          type="button"
+          role="tab"
+          aria-selected="false"
+        >
+          Influence
+        </button>
       </div>
     </section>
 
@@ -224,6 +254,210 @@
               <p>
                 Under Nazi pressure, the Bauhaus is forced to close, pushing
                 Gropius and modernist ideas beyond Germany.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="location-screen tel-aviv-screen" aria-label="Tel Aviv view">
+      <div class="location-content tel-aviv-content">
+        <button class="location-back" type="button">Back to Globe</button>
+        <div class="tel-aviv-layout">
+          <div class="tel-aviv-rail" aria-label="Tel Aviv image gallery">
+            <div class="tel-aviv-rail-track">
+              <figure class="tel-aviv-frame">
+                <img src="assets/tel aviv one.webp" alt="Tel Aviv Bauhaus architecture image one" />
+              </figure>
+              <figure class="tel-aviv-frame">
+                <img src="assets/tel aviv two.avif" alt="Tel Aviv Bauhaus architecture image two" />
+              </figure>
+              <figure class="tel-aviv-frame">
+                <img src="assets/tel aviv three.jpg" alt="Tel Aviv Bauhaus architecture image three" />
+              </figure>
+              <figure class="tel-aviv-frame">
+                <img src="assets/tel aviv four.jpg" alt="Tel Aviv Bauhaus architecture image four" />
+              </figure>
+              <figure class="tel-aviv-frame">
+                <img src="assets/tel aviv five.webp" alt="Tel Aviv Bauhaus architecture image five" />
+              </figure>
+
+              <figure class="tel-aviv-frame" aria-hidden="true">
+                <img src="assets/tel aviv one.webp" alt="" />
+              </figure>
+              <figure class="tel-aviv-frame" aria-hidden="true">
+                <img src="assets/tel aviv two.avif" alt="" />
+              </figure>
+              <figure class="tel-aviv-frame" aria-hidden="true">
+                <img src="assets/tel aviv three.jpg" alt="" />
+              </figure>
+              <figure class="tel-aviv-frame" aria-hidden="true">
+                <img src="assets/tel aviv four.jpg" alt="" />
+              </figure>
+              <figure class="tel-aviv-frame" aria-hidden="true">
+                <img src="assets/tel aviv five.webp" alt="" />
+              </figure>
+            </div>
+          </div>
+
+          <article class="tel-aviv-copy">
+            <h2>Tel Aviv</h2>
+            <h3>The White City</h3>
+            <div class="tel-aviv-block">
+              <h4>Context</h4>
+              <p>
+                In the 1930s, Bauhaus-trained architects emigrated from Germany, bringing with
+                them the modernist principles developed under Walter Gropius.
+              </p>
+            </div>
+            <div class="tel-aviv-block">
+              <h4>Design Influence</h4>
+              <p>
+                Flat roofs, rounded corner volumes, horizontal balcony bands, and smooth white
+                facades reflect the functional and geometric logic of the Bauhaus.
+              </p>
+            </div>
+            <div class="tel-aviv-block">
+              <h4>Legacy</h4>
+              <p>
+                Today, Tel Aviv's "White City" contains over 4,000 modernist buildings and stands
+                as one of the clearest global expressions of Bauhaus influence.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="location-screen brazil-screen" aria-label="Brazil view">
+      <div class="location-content tel-aviv-content">
+        <button class="location-back" type="button">Back to Globe</button>
+        <div class="tel-aviv-layout">
+          <div class="tel-aviv-rail" aria-label="Brazil image gallery">
+            <div class="tel-aviv-rail-track">
+              <figure class="tel-aviv-frame">
+                <img src="assets/brazil one.jpeg" alt="Brasilia modernist architecture image one" />
+              </figure>
+              <figure class="tel-aviv-frame">
+                <img src="assets/brazil two.jpeg" alt="Brasilia modernist architecture image two" />
+              </figure>
+              <figure class="tel-aviv-frame">
+                <img src="assets/brazil three.jpeg" alt="Brasilia modernist architecture image three" />
+              </figure>
+              <figure class="tel-aviv-frame">
+                <img src="assets/brazil four.jpeg" alt="Brasilia modernist architecture image four" />
+              </figure>
+              <figure class="tel-aviv-frame">
+                <img src="assets/brazil five.jpeg" alt="Brasilia modernist architecture image five" />
+              </figure>
+
+              <figure class="tel-aviv-frame" aria-hidden="true">
+                <img src="assets/brazil one.jpeg" alt="" />
+              </figure>
+              <figure class="tel-aviv-frame" aria-hidden="true">
+                <img src="assets/brazil two.jpeg" alt="" />
+              </figure>
+              <figure class="tel-aviv-frame" aria-hidden="true">
+                <img src="assets/brazil three.jpeg" alt="" />
+              </figure>
+              <figure class="tel-aviv-frame" aria-hidden="true">
+                <img src="assets/brazil four.jpeg" alt="" />
+              </figure>
+              <figure class="tel-aviv-frame" aria-hidden="true">
+                <img src="assets/brazil five.jpeg" alt="" />
+              </figure>
+            </div>
+          </div>
+
+          <article class="tel-aviv-copy">
+            <h2>Brasilia</h2>
+            <h3>Modernism at Urban Scale</h3>
+            <div class="tel-aviv-block">
+              <h4>Context</h4>
+              <p>
+                In the mid-20th century, modernist principles developed in Europe reshaped
+                architecture worldwide. In Brazil, those ideas were applied not just to buildings,
+                but to an entire capital city.
+              </p>
+            </div>
+            <div class="tel-aviv-block">
+              <h4>Design Influence</h4>
+              <p>
+                Monumental civic forms, clean geometric volumes, exposed concrete, horizontal
+                compositions, and rational urban planning reflect the broader modernist ideology
+                rooted in early Bauhaus thought.
+              </p>
+            </div>
+            <div class="tel-aviv-block">
+              <h4>Legacy</h4>
+              <p>
+                Brasilia stands as one of the most ambitious modernist urban experiments,
+                demonstrating how architectural principles evolved from school and theory into
+                national identity.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="location-screen chicago-screen" aria-label="Chicago view">
+      <div class="location-content tel-aviv-content">
+        <button class="location-back" type="button">Back to Globe</button>
+        <div class="tel-aviv-layout">
+          <div class="tel-aviv-rail" aria-label="Chicago image gallery">
+            <div class="tel-aviv-rail-track">
+              <figure class="tel-aviv-frame">
+                <img src="assets/chicago one.jpeg" alt="Chicago modernist architecture image one" />
+              </figure>
+              <figure class="tel-aviv-frame">
+                <img src="assets/chicago two.jpg" alt="Chicago modernist architecture image two" />
+              </figure>
+              <figure class="tel-aviv-frame">
+                <img src="assets/chicago three.jpg" alt="Chicago modernist architecture image three" />
+              </figure>
+              <figure class="tel-aviv-frame">
+                <img src="assets/chicago four.jpg" alt="Chicago modernist architecture image four" />
+              </figure>
+
+              <figure class="tel-aviv-frame" aria-hidden="true">
+                <img src="assets/chicago one.jpeg" alt="" />
+              </figure>
+              <figure class="tel-aviv-frame" aria-hidden="true">
+                <img src="assets/chicago two.jpg" alt="" />
+              </figure>
+              <figure class="tel-aviv-frame" aria-hidden="true">
+                <img src="assets/chicago three.jpg" alt="" />
+              </figure>
+              <figure class="tel-aviv-frame" aria-hidden="true">
+                <img src="assets/chicago four.jpg" alt="" />
+              </figure>
+            </div>
+          </div>
+
+          <article class="tel-aviv-copy">
+            <h2>Chicago</h2>
+            <h3>The American International Style</h3>
+            <div class="tel-aviv-block">
+              <h4>Context</h4>
+              <p>
+                With the arrival of modernist architects in the United States, Chicago emerged as
+                a laboratory for architectural reinvention.
+              </p>
+            </div>
+            <div class="tel-aviv-block">
+              <h4>Design Influence</h4>
+              <p>
+                Structural clarity, transparent facades, modular grids, and restrained material
+                palettes translated Bauhaus principles into the scale of the American metropolis.
+              </p>
+            </div>
+            <div class="tel-aviv-block">
+              <h4>Legacy</h4>
+              <p>
+                From university campuses to corporate towers, Chicago became a defining stage for
+                modernism in America.
               </p>
             </div>
           </article>
